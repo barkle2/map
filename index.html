@@ -121,7 +121,6 @@ function score(v,s){
  const t=clean(s),x=idx.get(v);
  if(!t||keis(s))return 0;
  if(x.keys.includes(t))return 5;
- if(['코이카','koica'].includes(t)&&x.keys.includes('kotra'))return 1;
  if(x.fields.some(k=>k.includes(t)))return 4;
  if(/^[ㄱ-ㅎ]{2,}$/.test(t)&&x.initials.some(k=>k.includes(t)))return 3;
  const words=s.trim().split(/\s+/).map(clean).filter(Boolean);
