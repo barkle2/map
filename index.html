@@ -111,8 +111,26 @@ let page=0,filtered=[];
 let org=false,offset=0;
 const aliases='독립기관 금융위 통일부 문체부 국조실 중기부 법무부 공정위 산업부 성평등부 기획예산처 교육부 방미통위 과기정통부 방사청 국토부 기상청 지식재산처 국가유산청 관세청 국가데이터처 복지부 식약처 행안부 소방청 기후부 농식품부 해수부 경찰청 고용노동부 국방부 재경부 외교부 산림청 원안위'.split(' ');
 const names=[...new Set(data.map(v=>v[4]))],short=name=>aliases[names.indexOf(name)]||name;
+const lookup={"한국은행":"한은 BOK 중앙은행","예금보험공사":"예보 KDIC","서민금융진흥원":"서금원 KINFA","신용회복위원회":"신복위 신용회복위","예울에프엠씨":"예울FMC","북한이탈주민지원재단":"남북하나재단 하나재단","남북교류협력지원협회":"남북협회 교류협회","세종학당재단":"세종학당 KSIF","겨레말큰사전남북공동편찬사업회":"겨레말큰사전 겨레말사업회","한국행정연구원":"행정연 KIPA","한국형사·법무정책연구원":"형정원 형사정책연구원 KICJ","한국여성정책연구원":"여정연 여성개발원 KWDI","중소벤처기업연구원":"중기연 중소기업연구원 KOSI","정부법무공단":"법무공단","한국공정거래조정원":"공정거래조정원 KOFAIR","무역안보관리원":"전략물자관리원 KOSTI","한국양성평등교육진흥원":"양평원 KIGEPE","한국재정정보원":"재정원 재정정보원 FIS","한국대학교육협의회":"대교협 KCUE","한국전문대학교육협의회":"전문대교협 전문대학협의회","통일연구원":"통일연 KINU","방송미디어통신심의위원회":"방미심위 방심위 방송통신심의위원회","언론중재위원회":"언중위 PAC","시청자미디어재단":"시청자재단 CMF","코바코파트너스":"KOBACO파트너스","한국방송광고진흥공사":"코바코 KOBACO 한국방송광고공사","한국언론진흥재단":"언론재단 KPF","국가녹색기술연구소":"녹색기술센터 녹색기술연 NIGT","국방신속획득기술연구원":"신속원 신속획득연구원","국토교통과학기술진흥원":"국토진흥원 KAIA","차세대수치예보모델개발사업단":"차세대예보사업단 수치예보사업단","한국건설기술연구원":"건기연 KICT","한국과학기술연구원":"키스트 KIST 과기연","한국과학창의재단":"창의재단 과학창의재단 KOFAC","한국여성과학기술인육성재단":"위셋 WISET","과학기술사업화진흥원":"과기일자리진흥원 COMPA","한국발명진흥회":"발명진흥회 KIPA","한국지식재산보호원":"지재보호원 KOIPA","한국지식재산연구원":"지재연 KIIP","한국벤처투자":"한벤투 KVIC 모태펀드","코레일유통":"철도유통 코레일리테일","코레일네트웍스":"코레일네트웍 코레일네트워크 KN","국가유산진흥원":"한국문화재재단 문화재재단 KHS","국외소재문화유산재단":"국외소재문화재재단 국외문화재재단","한국원산지정보원":"국제원산지정보원 원산지정보원","한국통계진흥원":"통계진흥원 통진원","건강보험분쟁조정위원회 사무국":"건보분쟁조정위 건강보험분쟁조정위","국가생명윤리정책원":"생명윤리정책원 생명윤리원","국립장기조직혈액관리원":"장기조직혈액관리원 장기이식관리센터 KONOS","한국건강증진개발원":"건강증진원 KHEPI","한국공공조직은행":"공공조직은행 KPTB","한국국제보건의료재단":"국제보건의료재단 코피 KOFIH","한국도박문제예방치유원":"도박문제관리센터 도박예방치유원 KCGP","한국마약퇴치운동본부":"마퇴본부 마약퇴치본부","한국보건의료연구원":"보의연 NECA","한국보건의료정보원":"보의정원 KHIS","한국생명존중희망재단":"생명존중재단 자살예방재단","한국의료기기안전정보원":"의료기기정보원 NIDS","한국의료분쟁조정중재원":"의료중재원 의료분쟁조정원","한국장기조직기증원":"장기조직기증원 코다 KODA","사회복지공동모금회":"사랑의열매 공동모금회","전국재해구호협회":"희망브리지 재해구호협회","지방공기업평가원":"지공평 지방공기업평가원","한국지방세연구원":"지방세연 KILF","서울올림픽기념국민체육진흥공단":"국민체육진흥공단 체육진흥공단 국민체육공단 체육공단 KSPO","대한체육회":"체육회 KSOC","스포츠윤리센터":"스포츠윤리센터 스포츠윤리","한국스포츠레저":"스포츠토토 스포츠레저","한국제품안전관리원":"제품안전관리원 제품안전원 KIPS","소프트웨어정책연구소":"SW정책연구소 소정연 SPRI","국가평생교육진흥원":"국평원 NILE","학교안전공제중앙회":"학교안전공제회 학교공제중앙회","한국공항공사":"공항공사 KAC","KAC공항서비스":"케이에이씨공항서비스 공항서비스","한국공항보안":"공항보안 KAC보안","한국철도기술연구원":"철기연 철도연 KRRI","식품안전정보원":"식품정보원 식품안전원","한국교육시설안전원":"교육시설안전원 교육시설재난공제회 KOIES","한국소방산업기술원":"소방기술원 KFI","한국의약품안전관리원":"의약품안전원 KIDS","한국에너지기술평가원":"에기평 KETEP","한국지역난방공사":"한난 지역난방공사 KDHC","한국지역난방기술":"한난기술 지역난방기술","지역난방안전":"한난안전","지역난방플러스":"한난플러스","동북아역사재단":"동북아재단 NAHF","민주화운동기념사업회":"민주화기념사업회 민주화사업회","한국공예디자인문화진흥원":"공진원 KCDF","예술경영지원센터":"예경 예경센터 KAMS","한국고전번역원":"고전번역원 민족문화추진회 ITKC","한국문화예술교육진흥원":"문화예술교육진흥원 아르떼 ARTE","한국문화정보원":"문화정보원 KCISA","한국예술인복지재단":"예술인복지재단 KAWF","한국학중앙연구원":"한중연 정신문화연구원 AKS","한식진흥원":"한식재단 KFPI","수산업협동조합중앙회":"수협 수협중앙회","농업협동조합중앙회":"농협 농협중앙회 NH","농업정책보험금융원":"농금원 농업보험금융원","한국교직원공제회":"교직원공제회 교공 KTCU","경찰공제회":"경찰공제 경찰공제회","대한소방공제회":"소방공제회","교정공제회":"교정공제","건설근로자공제회":"건근공 건설근로자공제","군인공제회":"군인공제 군공","한국지방재정공제회":"지방재정공제회 LOFA","대한지방행정공제회":"행정공제회 POBA","과학기술인공제회":"과기공 과학기술공제회 SEMA","한국투자공사":"투자공사 국부펀드 KIC","공간정보품질관리원":"공간품질원 공간정보관리원","공간정보산업진흥원":"공간정보진흥원 SPACEN","한국문학번역원":"문학번역원 LTI코리아","한국어촌어항공단":"어촌어항공단 어촌어항협회 FIPA","한국해운조합":"해운조합 KSA","한국해양조사협회":"해양조사협회","해양환경공단":"해양환경관리공단 해양공단 KOEM","해양수산과학기술진흥원":"해양수산진흥원 KIMST","대한무역투자진흥공사":"코트라 KOTRA 무역투자진흥공사 대한무역진흥공사","한국국제협력단":"코이카 KOICA 국제협력단","한국해외인프라도시개발지원공사":"해외인프라공사 카인드 KIND","서울보증보험":"SGI SGI서울보증 서울보증","한국영상자료원":"영상자료원 영자원 KOFA","그랜드코리아레저":"GKL 지케이엘 세븐럭","GKLWITH":"지케이엘위드 GKL위드","한국해양교통안전공단":"해양교통안전공단 선박안전기술공단 KOMSA","한국항로표지기술원":"항로표지기술원","노사발전재단":"노발재 노사재단 노사발전","학교법인한국폴리텍":"폴리텍 폴리택 한국폴리텍대학 기능대학 KOPO","한국고용노동교육원":"고용노동교육원 고노원 한고노원 KELI","한국사회적기업진흥원":"사회적기업진흥원 사기원 KOSEA","중앙사회서비스원":"중사원 중앙사서원","한국노인인력개발원":"노인인력개발원 노인개발원 KORDI","한국사회보장정보원":"사보원 사보정 사회보장정보원 SSIS","한국사회복지협의회":"사회복지협의회 SSN","한국자활복지개발원":"자활복지개발원 자활개발원","한국석유관리원":"석유관리원 석관원 KPetro","한국에너지재단":"에너지재단","한국에너지정보문화재단":"에너지정보재단 원자력문화재단","한국환경산업기술원":"환기원 환경산업기술원 KEITI","한국환경보전원":"환경보전협회 환경보전원","국가아동권리보장원":"아동권리보장원 아보원 NCRC","양육비이행관리원":"양육비관리원 양육비이행원","육아정책연구소":"육정연 육아정책연구원 KICCE","한국건강가정진흥원":"한가원 건강가정진흥원","한국여성인권진흥원":"여성인권진흥원 여성진흥원","한국영유아보육·교육진흥원":"보육진흥원 한국보육진흥원 KCPI","한국청소년활동진흥원":"청소년활동진흥원 KYWA","국방전직교육원":"국방전직원","직업능력심사평가원":"직심평 직심원 직업능력심평원 KSQA 직능심평원","한국국방연구원":"국방연 KIDA","자동차손해배상진흥원":"자배원 자동차배상진흥원","한국도로공사서비스":"도공서비스 도로공사서비스 톨게이트","항공안전기술원":"항공기술원 KIAST","우체국금융개발원":"우금원 우체국금융원","우체국물류지원단":"우정물류 우체국물류","우체국시설관리단":"우체국시설단 우정시설","한국우편사업진흥원":"우편진흥원 우체국쇼핑","산림조합중앙회":"산림조합 산림중앙회","산림교육원":"산림연수원 산림교육","한국원자력안전재단":"원안재단 원자력안전재단 KOFONS","한국마사회":"마사회 렛츠런 KRA","한국마사회시설관리":"마사회시설 렛츠런시설","새마을금고중앙회":"새마을금고 MG중앙회 MG새마을금고","한국데이터산업진흥원":"데이터진흥원 KDATA","한국디자인진흥원":"디자인진흥원 KIDP","한국산업기술진흥원":"산기진 KIAT 키아트","의료기관평가인증원":"의료인증원 KOIHA","한국보건의료인국가시험원":"국시원 보건의료인국가시험원 KHPLEI","한국상하수도협회":"상하수도협회 KWWA","한국수자원조사기술원":"수자원조사기술원 수조원","한국중소벤처기업유통원":"중소기업유통센터 한유원 중기유통원","공영홈쇼핑":"공영쇼핑 아임쇼핑","대중소기업농어업협력재단":"대중소협력재단 상생협력재단","엘에이치주거복지정보":"LH주거복지정보 LH콜센터","대한건설기계안전관리원":"건설기계안전관리원 건설기계안전원","한국저작권보호원":"저작권보호원 KCOPA","한국문화관광연구원":"문광연 관광연구원 KCTI"};
+const clean=s=>s.normalize('NFC').toLowerCase().replace(/[^가-힣ㄱ-ㅎa-z0-9]/g,'');
+const initials=s=>s.replace(/[가-힣]/g,c=>'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[Math.floor((c.charCodeAt(0)-44032)/588)]);
+const idx=new Map(data.map(v=>{const n=clean(v[2]),keys=[n,...lookup[v[2]].split(' ').map(clean)],fields=[...keys,...[v[0],v[4],v[5],short(v[4])].map(clean)];return [v,{keys,fields,initials:keys.map(initials)}]}));
+const keis=s=>['한고원','한국고용정보원','고용정보원','keis'].includes(clean(s));
+function score(v,s){
+ if(!s)return 1;
+ const t=clean(s),x=idx.get(v);
+ if(!t||keis(s))return 0;
+ if(x.keys.includes(t))return 5;
+ if(['코이카','koica'].includes(t)&&x.keys.includes('kotra'))return 1;
+ if(x.fields.some(k=>k.includes(t)))return 4;
+ if(/^[ㄱ-ㅎ]{2,}$/.test(t)&&x.initials.some(k=>k.includes(t)))return 3;
+ const words=s.trim().split(/\s+/).map(clean).filter(Boolean);
+ if(words.length>1&&words.every(w=>x.fields.some(k=>k.includes(w))))return 2;
+ return 0
+}
+const emptyText=s=>keis(s)?'한국고용정보원(한고원)은 이번 176개 이전 기관 명단에 없습니다.':'해당하는 기관이 없습니다.';
 function ranking(s){
-let pool=data.filter(v=>v[0].startsWith(place.value)&&[v[0],v[2],v[4],v[5],short(v[4])].join(' ').toLowerCase().includes(s));
+let pool=data.filter(v=>v[0].startsWith(place.value)&&score(v,s));
 let groups=names.map(name=>[name,pool.filter(v=>v[4]===name)]).filter(v=>v[1].length).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],'ko'));
 let size=12,pages=Math.ceil(groups.length/size);
 if(offset<0)offset=Math.max(0,Math.floor(groups.findIndex(x=>x[0]===min.value)/size));
@@ -126,7 +144,7 @@ btn.innerHTML='<span>'+short(name)+'</span><b>'+n+'</b><small>'+(100*n/pool.leng
 btn.onclick=()=>{min.value=min.value===name?'':name;draw();if(root.clientWidth<760&&min.value)q('.brief').scrollIntoView({block:'start'})};list.append(btn)}
 let nav=q('.ranknav');nav.innerHTML=pages>1?'<button '+(!offset?'disabled':'')+'>이전</button><span>'+(offset+1)+' / '+pages+' · '+groups.length+'개 분류</span><button '+(offset+1===pages?'disabled':'')+'>다음</button>':'';
 nav.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{offset+=i?1:-1;ranking(s)});
-if(!pool.length)list.textContent='검색 결과가 없습니다.'
+if(!pool.length)list.textContent=emptyText(s)
 }
 function switchView(value){org=value;offset=-1;q('.map').hidden=org;q('.board').hidden=!org;q('#geo').setAttribute('aria-pressed',!org);q('#org').setAttribute('aria-pressed',org);draw();fold(false)}
 q('#org').onclick=()=>switchView(true);q('#geo').onclick=()=>switchView(false);
@@ -141,20 +159,20 @@ q('.pager').innerHTML=pages>1?'<button type="button" '+(!page?'disabled':'')+'>�
 q('.pager').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{page+=i?1:-1;render()})
 }
 function draw(){
-let s=term.value.trim().toLowerCase(),base=data.filter(v=>(!min.value||v[4]===min.value)&&[v[0],v[2],v[4],v[5],short(v[4])].join(' ').toLowerCase().includes(s)),a=base.filter(v=>v[0].startsWith(place.value)).sort((a,b)=>num(b)-num(a));
+let s=term.value.trim().toLowerCase(),base=data.filter(v=>(!min.value||v[4]===min.value)&&score(v,s)),a=base.filter(v=>v[0].startsWith(place.value)).sort((a,b)=>score(b,s)-score(a,s)||num(b)-num(a));
 let count=0;
 regions.forEach(([name,id],i)=>{let n=base.filter(v=>v[0].startsWith(name)).length,btn=buttons[i],sel=name===place.value;if(n)count++;
 btn.disabled=!n;btn.innerHTML='<span>'+name+'<em>'+n+'</em></span>';btn.setAttribute('aria-pressed',sel);let fill=sel?'var(--sel)':n?'var(--land)':'#304768';q('[data-i="'+id+'"]').style.fill=fill;if(id===5)q('[data-i="15"]').style.fill=fill;
 q('#lines').children[i].lastElementChild.setAttribute('r',Math.sqrt(n)*1.78)});
-q('.cap').textContent=(min.value||place.value||s)?count+'개 지역 · '+base.length+'개 기관':'수도권 출발 약 3.5만 명';q('#area').textContent=(place.value||'전국')+' · '+a.length+'개 기관';q('#where').textContent=a.length?(min.value||'전체 주무·관련 부처')+' · 인력 규모순':'검색어나 지역을 변경해 주세요';
+q('.cap').textContent=(min.value||place.value||s)?count+'개 지역 · '+base.length+'개 기관':'수도권 출발 약 3.5만 명';q('#area').textContent=(place.value||'전국')+' · '+a.length+'개 기관';q('#where').textContent=a.length?(min.value||'전체 주무·관련 부처')+' · 인력 규모순':emptyText(s);
 let groups=new Map();for(let v of a)groups.set(city(v),(groups.get(city(v))||0)+1);
 let dist=[...groups].sort((a,b)=>b[1]-a[1]),has=!!(min.value||place.value||s);
 let label=[min.value,place.value].filter(Boolean).join(' · ')||'검색 결과';
-q('#story').innerHTML=!a.length?'해당하는 기관이 없습니다.':!has?'전국 <b>13개 지역</b>으로 <b>176개 기관</b>이 이전할 계획입니다. 수도권 174개 기관에서 이동할 종사자는 약 <b>3만 5천 명</b>으로 전망됩니다.':'<b>'+label+' '+a.length+'개</b> · 전체 176개 중 <b>'+(100*a.length/176).toFixed(1)+'%</b><br>'+dist.map(([name,n])=>name+' '+n+'개').join(' · ');
+q('#story').innerHTML=!a.length?emptyText(s):!has?'전국 <b>13개 지역</b>으로 <b>176개 기관</b>이 이전할 계획입니다. 수도권 174개 기관에서 이동할 종사자는 약 <b>3만 5천 명</b>으로 전망됩니다.':'<b>'+label+' '+a.length+'개</b> · 전체 176개 중 <b>'+(100*a.length/176).toFixed(1)+'%</b><br>'+dist.map(([name,n])=>name+' '+n+'개').join(' · ');
 q('#hint').textContent=!a.length?'':!has?'부처나 지역을 선택하면 해당 기관의 분포와 인력 규모가 표시됩니다.':'기관 인력 규모 합계 약 '+fmt(sum(a))+'명 · 지사·캠퍼스 등이 포함될 수 있습니다. 실제 이동 인원은 미확정입니다.';
 if(a.length===1&&hq[a[0][2]])q('#hint').textContent='본사 기준 '+hq[a[0][2]]+' · 실제 이동 인원은 미확정입니다.';
 if(place.value==='충남'&&!min.value&&!s)q('#hint').textContent='충남도 집계 본사 근무자 2,488명 · 실제 이동 인원은 미확정입니다.';
-q('#area').textContent='이전 기관 '+a.length+'개';q('#where').textContent=a.length?'기관 규모순 · 기관명을 누르면 부처 정식 명칭과 상세 정보 표시':'검색어나 지역을 변경해 주세요';
+q('#area').textContent='이전 기관 '+a.length+'개';q('#where').textContent=a.length?(s?'검색 일치도순 · 기관명을 누르면 상세 정보 표시':'기관 규모순 · 기관명을 누르면 부처 정식 명칭과 상세 정보 표시'):(keis(s)?'한국고용정보원은 이번 이전 명단에 없습니다.':'검색어나 지역을 변경해 주세요');
 filtered=a;page=0;q('.brief').hidden=org?!min.value:!has;q('.overview').hidden=org||has;if(org)ranking(s);fold(org?!!min.value:has&&q('.grid').classList.contains('fold'));render()}
 q('.reset').onclick=()=>{min.value=term.value=place.value='';offset=0;draw();root.scrollIntoView({block:'start'})};
 min.onchange=term.oninput=place.onchange=()=>{offset=-1;draw()};draw()
